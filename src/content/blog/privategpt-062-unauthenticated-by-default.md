@@ -14,14 +14,16 @@ In April 2026 I reviewed version 0.6.2, the last release of the original line, a
 - **The ingest endpoints accept uploads of any size.** The full body is loaded into memory, written to disk and run through the embedding pipeline with no size check.
 - **The `/v1/chunks` search endpoint takes an unbounded result count**, plus an unbounded "neighboring chunks" multiplier, so one request can force an arbitrarily expensive vector search.
 
-I reported these privately on April 28, followed up by email several times between July and September, and resubmitted them as GitHub security advisories on August 24 once the repository supported private reporting. As of October 30 I have not received any response. The 90-day window I gave ended in July, so I'm publishing the details and requesting CVE IDs through VulDB. CVE numbers will be added here once they're assigned.
+I reported these privately on April 28, followed up by email several times between July and September, and resubmitted them as GitHub security advisories on August 24 once the repository supported private reporting. As of October 30 I have not received any response. The 90-day window I gave ended in July, so I published the details and requested CVE IDs through VulDB. VulDB assigned three CVEs on November 30, 2026, listed in the table below.
 
 | ID | Finding | Weakness | CVSS 3.1 | CVE |
 |---|---|---|---|---|
-| PGPT-004 | API authentication disabled by default, server bound to 0.0.0.0 | CWE-306 / CWE-1188 | 9.8 | pending |
-| PGPT-001 | No request size limit on ingest endpoints | CWE-400 | 7.5 | pending |
-| PGPT-002 | Unbounded `limit` and `prev_next_chunks` on `/v1/chunks` | CWE-770 | 7.5 | pending |
+| PGPT-004 | API authentication disabled by default, server bound to 0.0.0.0 | CWE-306 / CWE-1188 | 9.8 | [CVE-2026-138434](https://vuldb.com/vuln/445258) |
+| PGPT-001 | No request size limit on ingest endpoints | CWE-400 | 7.5 | [CVE-2026-138432](https://vuldb.com/vuln/445256) |
+| PGPT-002 | Unbounded `limit` and `prev_next_chunks` on `/v1/chunks` | CWE-770 | 7.5 | [CVE-2026-138433](https://vuldb.com/vuln/445257) |
 | PGPT-003 | `file_name` stored without sanitization | CWE-20 | 4.3 | not requested |
+
+The CVSS scores in this table are my own assessments. VulDB, acting as the CVE Numbering Authority, scored the published CVEs lower: 7.3 (High) for CVE-2026-138434 and 5.3 (Medium) for CVE-2026-138432 and CVE-2026-138433.
 
 ## Some background
 
@@ -149,3 +151,4 @@ Everything here was tested against PrivateGPT **0.6.2**, using its default confi
 | July to September 2026 | Multiple email follow-ups, no response |
 | 2026-08-24 | Findings resubmitted as GitHub security advisories through private vulnerability reporting, no response |
 | 2026-10-30 | Still no response; details published and CVEs requested through VulDB |
+| 2026-11-30 | VulDB published CVE-2026-138432 (PGPT-001), CVE-2026-138433 (PGPT-002) and CVE-2026-138434 (PGPT-004) |
