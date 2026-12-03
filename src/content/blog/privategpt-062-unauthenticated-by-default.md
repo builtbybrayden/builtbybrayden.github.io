@@ -1,6 +1,6 @@
 ---
 title: 'Unauthenticated by Default: Four Findings in PrivateGPT 0.6.2'
-description: 'PrivateGPT 0.6.2 ships with API authentication turned off on a server listening on every interface, plus unbounded upload and query parameters that make denial of service a one-line curl. Reported in April 2026, with no response from the vendor.'
+description: 'PrivateGPT 0.6.2 ships with API authentication turned off on a server listening on every interface, plus unbounded upload and query parameters that make denial of service a one-line curl. Reported in April 2026; the vendor acknowledged the report but has not released a fix.'
 pubDate: '2026-10-30'
 ---
 
@@ -14,7 +14,7 @@ In April 2026 I reviewed version 0.6.2, the last release of the original line, a
 - **The ingest endpoints accept uploads of any size.** The full body is loaded into memory, written to disk and run through the embedding pipeline with no size check.
 - **The `/v1/chunks` search endpoint takes an unbounded result count**, plus an unbounded "neighboring chunks" multiplier, so one request can force an arbitrarily expensive vector search.
 
-I reported these privately on April 28, followed up by email several times between July and September, and resubmitted them as GitHub security advisories on August 24 once the repository supported private reporting. As of October 30 I have not received any response. The 90-day window I gave ended in July, so I published the details and requested CVE IDs through VulDB. VulDB assigned three CVEs on November 30, 2026, listed in the table below.
+I reported these privately on April 28 under a 90-day disclosure window. After a final notice when the window closed, Zylon's founder and co-CEO replied on July 30: the report was being handled internally, private security reporting had been enabled on the repository, and I was free to follow whichever disclosure route I thought best. I filed all four findings as GitHub security advisories on August 24 and followed up on September 2 and September 21 asking for a patch timeline, but received no further reply. As of October 30 no fix or advisory had been released, so I published the details with mitigations and requested CVE IDs through VulDB. VulDB assigned three CVEs on November 30, 2026, listed in the table below.
 
 | ID | Finding | Weakness | CVSS 3.1 | CVE |
 |---|---|---|---|---|
@@ -148,7 +148,9 @@ Everything here was tested against PrivateGPT **0.6.2**, using its default confi
 |---|---|
 | 2026-04-28 | Findings identified and verified against 0.6.2; initial report emailed to the maintainers |
 | 2026-07-27 | 90-day disclosure window ends with no response |
-| July to September 2026 | Multiple email follow-ups, no response |
-| 2026-08-24 | Findings resubmitted as GitHub security advisories through private vulnerability reporting, no response |
-| 2026-10-30 | Still no response; details published and CVEs requested through VulDB |
+| 2026-07-29 | Final notice sent |
+| 2026-07-30 | Zylon's founder and co-CEO acknowledges the report, confirms private security reporting is now enabled on the repository, and leaves the disclosure route to me |
+| 2026-08-24 | All four findings filed as private GitHub security advisories |
+| 2026-09-02, 2026-09-21 | Follow-ups asking for a patch timeline; no further reply, advisories still in triage |
+| 2026-10-30 | No fix or advisory released; details and mitigations published, CVEs requested through VulDB |
 | 2026-11-30 | VulDB published CVE-2026-138432 (PGPT-001), CVE-2026-138433 (PGPT-002) and CVE-2026-138434 (PGPT-004) |
